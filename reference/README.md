@@ -17,3 +17,11 @@ library reproduces bit for bit (`tests/test_per_decay.py`).
 
 These files are not part of the installed package and are not maintained; the library in
 `src/` is the maintained code.
+
+**Licence.** The repository is GPL-3.0-or-later (`../LICENSE`), except for what comes from
+the BIRFI paper: `birfi.py` and `test_si_equivalence.py` transcribe the MATLAB code of its
+supporting information, which remains under the terms the authors and the journal published
+it with. Credit: A. Gómez-Sánchez, O. Devos, R. Vitale, M. Sliwa, D. Sakhapov, J. Enderlein,
+A. de Juan and C. Ruckebusch, "Blind instrument response function identification from
+fluorescence decays", Biophys. Rep. 4, 100155 (2024),
+[doi:10.1016/j.bpr.2024.100155](https://doi.org/10.1016/j.bpr.2024.100155).

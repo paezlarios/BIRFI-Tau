@@ -55,3 +55,22 @@ All times are in ns; every result field name carries its unit.
 
 Changes are listed in `CHANGELOG.md`. Each released version is tagged (`v0.3.1`, ...);
 applications that embed the library, such as TACO, copy a tagged version unmodified.
+
+## Licence
+
+Copyright © 2026 the tcspc_lifetime authors.
+
+This library is free software: you can redistribute it and/or modify it under the terms of
+the GNU General Public License as published by the Free Software Foundation, either version 3
+of the License, or (at your option) any later version (`GPL-3.0-or-later`; full text in
+`LICENSE`). It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+In short: you may use, study, modify and share it, also for commercial purposes, but any
+program you distribute that includes it must be released under the GPL too, with its source.
+
+The BIRFI method is by Gómez-Sánchez *et al.*, Biophys. Rep. 4, 100155 (2024),
+[doi:10.1016/j.bpr.2024.100155](https://doi.org/10.1016/j.bpr.2024.100155); please cite
+that paper when you publish results obtained with this library. The library's code is an
+independent implementation; the transcriptions of the paper's own MATLAB code in
+`reference/` keep the authors' terms (see `reference/README.md`).

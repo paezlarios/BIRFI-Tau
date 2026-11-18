@@ -8,9 +8,10 @@ docstring states why it exists, its inputs with units, its output and where it i
 
 | File | Purpose |
 | --- | --- |
-| `README.md` | what the library does, its status, how to install, test and use it, the repository layout |
+| `README.md` | what the library does, its status, how to install, test and use it, the repository layout, the licence |
+| `LICENSE` | the GNU General Public License, version 3 (the library is GPL-3.0-or-later) |
 | `CHANGELOG.md` | what changed in each version |
-| `pyproject.toml` | package definition: name, version, dependencies, test settings |
+| `pyproject.toml` | package definition: name, version, licence, dependencies, test settings |
 | `.gitignore` | files Git leaves out (caches, environments, build output, editor and OS files, the walkthrough's `calibration.json`) |
 | `.gitattributes` | normalises line endings of text files |
 | `.github/workflows/tests.yml` | runs the fast tests on every push, on Linux and Windows |
