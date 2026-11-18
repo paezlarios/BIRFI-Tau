@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.4.2
 - Licensed under GPL-3.0-or-later: `LICENSE` (the text from gnu.org), `license` and
   `license-files` in `pyproject.toml` (which now needs setuptools 77 to build), a licence
   section in the README, and a note in `reference/` that the transcriptions of the BIRFI
   paper's MATLAB code keep their authors' terms. No code change.
+- `docs/VERIFICATION.md` names version 0.4.2 and its tag; no expected output changed.
 
 ## 0.4.1
 - Measured test data in `examples/data/measured/`: ATTO655 (calibration, 6 repetitions, and

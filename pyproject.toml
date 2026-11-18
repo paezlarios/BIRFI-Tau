@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tcspc_lifetime"
-version = "0.4.1"
+version = "0.4.2"
 description = "Fluorescence lifetimes from TCSPC decays with a blindly extracted IRF (BIRFI, lambda-m approach), for batch processing behind a GUI."
 requires-python = ">=3.9"
 license = "GPL-3.0-or-later"
