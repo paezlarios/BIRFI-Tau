@@ -1,7 +1,7 @@
 """
 fit_sample: one sample decay fitted with a calibration IRF.
 
-Role in the pipeline: the sample stage of calibration mode (prompt, section 5). The model
+Role in the pipeline: the sample stage of calibration mode (specification, section 5). The model
 
     μ(t) = Σ_i A_i (IRF_δ ⊛ exp(-t/τ_i)) + S·IRF_δ + b
 

@@ -11,6 +11,7 @@ dependencies = ["numpy>=1.22", "scipy>=1.8", "whittaker-eilers>=0.2"]
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
+examples = ["matplotlib>=3.5", "jupyter"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

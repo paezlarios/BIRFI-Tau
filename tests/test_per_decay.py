@@ -1,4 +1,4 @@
-"""Regression: the per-decay analysis reproduces the reference numbers (prompt, section 8)."""
+"""Regression: the per-decay analysis reproduces the reference numbers (specification, section 8)."""
 import json
 
 import numpy as np

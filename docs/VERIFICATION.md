@@ -1,14 +1,20 @@
-# Verifying tcspc\_lifetime — version 0.3.1
+# Verifying tcspc\_lifetime — version 0.4.0
 
-Oct 7, 2026 · @F
+Nov 18, 2026 · @F
 
-This guide lets you check version 0.3.1 of `tcspc_lifetime` on your own computer: that it installs, passes its tests, reproduces the reference-decay numbers digit for digit, calibrates and fits correctly, refuses what it should refuse, and behaves sensibly on your data. Sections 1–7 check the per-decay mode (build step 1). Sections 8–12 check calibration mode, the sample fits and their three errors, the notebook and the validation study (build steps 2–3). You need Python 3.9 or newer and `tcspc_lifetime_v0.3.1.zip`. Allow about an hour, plus 15 minutes for the slow tests, which can run in the background.
+This guide lets you check version 0.4.0 of `tcspc_lifetime` on your own computer: that it installs, passes its tests, reproduces the reference-decay numbers digit for digit, calibrates and fits correctly, refuses what it should refuse, and behaves sensibly on your data. Sections 1–7 check the per-decay mode (build step 1). Sections 8–12 check calibration mode, the sample fits and their three errors, the notebook on simulated and measured data, and the validation study (build steps 2–3). You need Python 3.9 or newer and a copy of the repository. Allow about an hour, plus 10 minutes for the slow tests, which can run in the background.
 
-Every expected output below was produced by following this guide in a fresh environment (Python 3.12, NumPy 2.5, SciPy 1.18).
+Every expected output below was reproduced with version 0.4.0 (Python 3.13, NumPy 2.5, SciPy 1.18). Version 0.4.0 changes no fitted number. What is new since 0.3.1 is the IRF on the full histogram, `irf_full_period` (checked in section 6), and measured dye data in the notebook (section 11).
 
 ## 1. Install
 
-Unzip `tcspc_lifetime_v0.3.1.zip` and open a terminal in the `tcspc_lifetime` folder, the one containing `pyproject.toml`. Create and activate a fresh environment, so nothing else on your computer interferes:
+Clone the repository, or download it from GitHub as a zip and unzip it:
+
+```bash
+git clone https://github.com/paezlarios/BIRFI-Tau.git
+```
+
+Use the main branch: the measured dye data that section 11 uses were added after the `v0.4.0` tag. Open a terminal in the `BIRFI-Tau` folder, the one containing `pyproject.toml`. Create and activate a fresh environment, so nothing else on your computer interferes:
 
 ```bash
 python -m venv .venv
@@ -21,34 +27,34 @@ source .venv/bin/activate        # macOS / Linux
 **Working only from a notebook instead?** Skip the environment and install into the notebook's own Python. In a cell:
 
 ```python
-%cd path/to/tcspc_lifetime
-%pip install -e ".[test]" matplotlib
+%cd path/to/BIRFI-Tau
+%pip install -e ".[test,examples]"
 ```
 
 Then restart the kernel, so Python sees the newly installed package, and run the tests from a cell (the `%cd` again, because a restart resets the folder):
 
 ```python
-%cd path/to/tcspc_lifetime
+%cd path/to/BIRFI-Tau
 import sys
 !{sys.executable} -m pytest
 ```
 
-Install the package with its test tools, plus matplotlib for the plots (add jupyter as well if you do not run notebooks in VS Code):
+Install the package with its test tools and the `examples` extra, which adds matplotlib and Jupyter for the plots and the notebook:
 
 ```bash
-pip install -e ".[test]" matplotlib
+pip install -e ".[test,examples]"
 ```
 
 The `-e` makes the install editable: the code you read in `src/` is exactly the code that runs.
 
-**Expected:** pip finishes without errors, and `pip list` shows `tcspc_lifetime 0.3.1`, NumPy, SciPy and `whittaker-eilers 0.2.0`.
+**Expected:** pip finishes without errors, and `pip list` shows `tcspc_lifetime 0.4.0`, NumPy, SciPy, matplotlib and `whittaker-eilers 0.2.0`.
 
 ## 2. Run the automated tests
 
 The fast tests take under a minute. `pytest` is a terminal command: typed into a notebook cell, it gives `NameError: name 'pytest' is not defined`. **In a notebook**, run it through the notebook's own Python, from the package folder:
 
 ```python
-%cd path/to/tcspc_lifetime
+%cd path/to/BIRFI-Tau
 import sys
 !{sys.executable} -m pytest
 ```
@@ -59,13 +65,13 @@ import sys
 pytest
 ```
 
-**Expected last line:** `47 passed, 2 deselected`. The deselected ones are the two slow tests, about 15 minutes. Start them in a second terminal and continue with section 3 while they run. In a notebook the equivalent is `!{sys.executable} -m pytest -m slow -s`, but it blocks that notebook until it finishes. In a terminal:
+**Expected last line:** `54 passed, 2 deselected`. The deselected ones are the two slow tests, about 10 minutes. Start them in a second terminal and continue with section 3 while they run. In a notebook the equivalent is `!{sys.executable} -m pytest -m slow -s`, but it blocks that notebook until it finishes. In a terminal:
 
 ```bash
 pytest -m slow -s
 ```
 
-**Expected:** `1σ coverage: {'tau_1_ns': '70 %', 'tau_2_ns': '70 %', 'amplitude_1_percent': '70 %'}`, then `bias -1.40 ± 0.65 ps, scatter 2.92 ps, mean IRF error 2.99 %`, then `2 passed`. The first is how often a sample fit's 1σ error covers the truth when the IRF is known (target 68 %); the second is the per-decay recovery of 20 simulated decays. The random seeds are fixed, so the numbers should match exactly; a different NumPy version could change the random draws slightly, and the tests still pass within their limits.
+**Expected:** `1σ coverage: {'tau_1_ns': '70 %', 'tau_2_ns': '70 %', 'amplitude_1_percent': '70 %'}`, then `bias -1.40 ± 0.65 ps, scatter 2.92 ps, mean IRF error 2.99 %`, then `2 passed`. The first is how often a sample fit's 1σ error covers the truth when the IRF is known (target 68 %); the second is the per-decay recovery of 20 simulated decays. The random seeds are fixed, so the numbers should match exactly; a different NumPy version could change the random draws slightly, and the tests still pass within their limits. On Windows, if you send the output to a file and get a UnicodeEncodeError on σ, set the environment variable PYTHONIOENCODING=utf-8 first.
 
 What each test file checks:
 
@@ -76,11 +82,12 @@ What each test file checks:
 | `test_simulate.py` | simulated noise matches the SI's metric (Eq. S7) | within 5 %, at 0.5 % and 2 % |
 | `test_reconvolution.py` | the fitted amplitude and background satisfy the Poisson likelihood equations | zero to 10⁻⁶ relative |
 | `test_errors.py` | the Fisher error equals the profile error | within 5 % |
-| `test_per_decay.py` | the reference-decay numbers, and valid JSON output | λ, m identical; τ within 10⁻⁴ ns; deviance/dof within 0.001 |
+| `test_per_decay.py` | the reference-decay numbers; the IRF on the full histogram; valid JSON output | λ, m identical; τ within 10⁻⁴ ns; deviance/dof within 0.001; IRF at bins 10–31, zeros elsewhere |
 | `test_io.py` | reading files, ps conversion, refusing bad input | a clear error message |
 | `test_model.py` | the model object refuses inconsistent settings | a clear error message |
-| `test_fitting.py` | sample fits with a known IRF: 1 and 2 components, an exact sub-bin shift, fixed parameters, fitting interval and degrees of freedom, scatter, binning mismatch, the three errors | truth within 3 errors; exact counts |
-| `test_calibration.py` | the intruder and a slipped-in sample are excluded; refusals with 2 or too few repetitions; cross-validated choice; leave-one-out IRFs; save and load | exact names and counts |
+| `test_fitting.py` | sample fits with a known IRF: 1 and 2 components, an exact sub-bin shift, fixed parameters, fitting interval and degrees of freedom, scatter, binning mismatch, the three errors, the IRF on the full histogram moved by the fitted shift | truth within 3 errors; exact counts |
+| `test_calibration.py` | the intruder and a slipped-in sample are excluded; refusals with 2 or too few repetitions; cross-validated choice; leave-one-out IRFs; save and load; the full-period IRF, which saved files leave out | exact names and counts |
+| `test_measured_dyes.py` | measured data: an ATTO655 calibration (6 repetitions) gives back its lifetime on a second, independent ATTO655 series | every file within 1 %; deviance/dof < 2 |
 | `test_synthetic_recovery.py` (slow) | 20 simulated decays with known τ = 1.2 ns and a known IRF | bias within 3 standard errors; IRF error < 5 % |
 | `test_fitting.py` (slow) | 1σ coverage of sample-fit errors over 40 simulated samples | between 50 % and 85 % |
 
@@ -141,11 +148,11 @@ plt.show()
 - An IRF of 22 samples peaking at 2.20 ns, about 0.5 ns wide at half maximum, and back near zero by 3.1 ns, where the tail starts.
 - Residuals between −2.7 and +3.0 σ, with an rms of 1.05.
 
-One known feature: the residuals show slow structure. The curvature statistic is 55.9 over 24 blocks, against about 24 ± 7 for a perfect model. This is in the data, not a fault of the package: an IRF-free fit of the tail shows it too (LibraryMasterPrompt, section 9).
+One known feature: the residuals show slow structure. The curvature statistic is 55.9 over 24 blocks, against about 24 ± 7 for a perfect model. This is in the data, not a fault of the package: an IRF-free fit of the tail shows it too (specification, section 9).
 
 ## 5. Check the maximum-likelihood claim and the errors
 
-The amplitude and background are found by iterated weighted least squares. The claim (LibraryMasterPrompt, section 5) is that this is exactly Poisson maximum likelihood: at the solution, the derivatives of the log-likelihood vanish. Check it, and compare the two error estimates:
+The amplitude and background are found by iterated weighted least squares. The claim (specification, section 5) is that this is exactly Poisson maximum likelihood: at the solution, the derivatives of the log-likelihood vanish. Check it, and compare the two error estimates:
 
 ```python
 import numpy as np
@@ -198,7 +205,24 @@ text = json.dumps(r.to_dict(), allow_nan=False)    # fails if any NaN slipped th
 print(len(text))
 ```
 
-**Expected:** no error, and about 24,000 characters.
+**Expected:** no error, and about 26,000 characters.
+
+New in 0.4.0: the result also carries the IRF on the full histogram, `irf_full_period`. It has one value per bin of the measured histogram: the unit-area IRF at its absolute position, zeros elsewhere. The GUI can draw it on the same time axis as the counts. Check it against the compact IRF:
+
+```python
+full = r.irf_full_period
+start = r.window_start_bin
+print(f"{full.size} bins, area {full.sum():.6f}, peak at bin {np.argmax(full)}, "
+      f"same values as the compact IRF: {np.allclose(full[start:start + r.irf.size], r.irf)}")
+```
+
+**Expected:**
+
+```text
+250 bins, area 1.000000, peak at bin 22, same values as the compact IRF: True
+```
+
+Bin 22 is 2.20 ns, the IRF peak of section 4. Sample results (section 9) carry the IRF as the fit used it, moved by the fitted shift. Calibrations carry it too, but `Calibration.save()` leaves it out, so calibration files stay readable by version 0.3.1.
 
 ## 7. Try a decay of your own
 
@@ -366,9 +390,9 @@ tau = 2.4203 ns; deviance/dof 50.3; curvature 10096 over 24 blocks
 
 ## 11. Run the notebook
 
-`examples/walkthrough.ipynb` runs the whole workflow the way the GUI will: calibrate, read the samples, choose the model, fit all twelve samples, plot the fits and the distribution of each free parameter. It is shipped with its outputs, so you can compare before and after running it.
+`examples/walkthrough.ipynb` runs the whole workflow the way the GUI will. Part I uses the simulated example data: calibrate, read the samples, choose the model, fit all twelve samples, plot the fits and the distribution of each free parameter. Part II repeats the steps on measured decays of three dyes in solution (`examples/data/measured/`), where there is no ground truth. The notebook is shipped with its outputs, so you can compare before and after running it.
 
-Open it in VS Code or Jupyter with the `examples` folder as the working directory (the default when you open the notebook there), select the environment from section 1 as the kernel, and run all cells. It takes about a minute.
+Open it in VS Code or Jupyter with the `examples` folder as the working directory (the default when you open the notebook there), select the environment from section 1 as the kernel, and run all cells. It takes about two minutes and writes calibration.json next to the notebook, which Git ignores.
 
 **Expected printed lines** (among others):
 
@@ -376,7 +400,7 @@ Open it in VS Code or Jupyter with the `examples` folder as the working director
 EXCLUDED cal_04.csv: shape test log10 p = -875 -> a different sample
 λ and m chosen by: cross_validated; leave-one-out IRFs kept: 4
 calibration dye lifetime (blind): 1.8695 ± 0.0020 ns
-trend: +0.394 bins from first to last sample
+trend: +0.392 bins from first to last sample
 ```
 
 **What the figures should show:**
@@ -387,6 +411,23 @@ trend: +0.394 bins from first to last sample
 - **Drift monitor:** the shift rising from about 0 to about 0.4 bins across the series, matching the simulated drift.
 
 Then change the model in section 3 of the notebook, for example to `n_components=1`, and run sections 4–5 again. The fits should fail visibly, with curved residuals and deviance/dof around 50.
+
+**Part II, expected printed lines** (among others):
+
+```text
+EXCLUDED Decay_ATTO655 Series 1 for IRF_06.csv: shape test log10 p = -4.6
+IRF: λ = 0.0132 bins⁴, cut m = 19, chosen by: cross_validated
+ATTO655 lifetime (blind, from the calibration): 1.8853 ± 0.0007 ns
+series: τ1 = 1.882 ± 0.001, shift = 0.004 ± 0.019;  dev/dof = 1.27
+2 components: τ1 = 0.753 ± 0.002, τ2 = 1.492 ± 0.002, a1 = 63.500 ± 0.271, a2 = 36.500 ± 0.271, shift = 0.084 ± 0.019;  dev/dof = 8.77
+1 component, from 2.5 ns: τ1 = 3.665 ± 0.003, shift = -0.379 ± 0.018;  dev/dof = 1.13
+```
+
+**What to check in Part II:**
+
+- **ATTO655:** the second series gives the calibration's lifetime back, every file within 0.25 %, with deviance/dof between 1.0 and 1.5. This is the end-to-end check of the IRF on real data; `tests/test_measured_dyes.py` checks it too.
+- **Alexa Fluor 647–phalloidin:** no model reaches deviance/dof ≈ 1, and the residuals keep a step at about 8.3 ns in every file. The notebook traces it to a probable IRF feature, or pile-up at ten times the calibration's counts: a limit of these data, not a fault of the library.
+- **STAR RED:** over the full window deviance/dof is 4.7, because the decay from the previous pulse has not finished (an incomplete decay, planned for version 2). Started after the rise, at 2.5 ns, it is 1.13.
 
 ## 12. Review the validation study
 
@@ -423,18 +464,18 @@ To reproduce the study from scratch, run `python calibration_methods.py 0 16 1` 
 The code is meant to be read: every function's docstring states why it exists, its inputs with units, its output, and where that output is used. A sensible order:
 
 1. `src/tcspc_lifetime/per_decay.py`: `analyse` is the whole per-decay pipeline in about 60 lines, each calling one core function.
-2. `core/window.py`, `core/smoothing.py`, `core/cut.py`: background, window, rise time, λ, the starting cut and the grids. Compare with the LibraryMasterPrompt, section 3.
+2. `core/window.py`, `core/smoothing.py`, `core/cut.py`: background, window, rise time, λ, the starting cut and the grids. Compare with the specification, section 3.
 3. `core/deconvolution.py`: BIRFI itself, one call to `np.polydiv`, plus the normalisation.
 4. `core/reconvolution.py`: the model, the iterated maximum-likelihood fit with its safeguard, the lifetime search, and the IRF placement and Fourier shift used by sample fits.
 5. `core/errors.py` and `core/diagnostics.py`, including the repetition shape test (Pearson's χ², ranked by log p).
-6. `model.py`: the settings object behind the GUI's model panel. Compare with the parameter table in section 5 of the prompt.
+6. `model.py`: the settings object behind the GUI's model panel. Compare with the parameter table in section 5 of the specification.
 7. `calibration.py`: `build_calibration` — the binning check, excluding mismatched repetitions, the cross-validated choice of λ and m, and the leave-one-out IRFs. Compare with section 4.
 8. `fitting.py`: `fit_sample` and its helper class (from the search vector to the model, the exact linear solve, the coarse search, the refinement, the errors), then `_add_irf_errors`. Compare with section 5.
 9. `batch.py`, `results.py` (`SampleResult`, `FailedFit`) and `io/`.
 
 Allow about an hour for the whole tour.
 
-Two structural checks from the prompt's layering rules — the core imports nothing from the rest of the package, and nothing draws:
+Two structural checks from the specification's layering rules — the core imports nothing from the rest of the package, and nothing draws:
 
 ```bash
 grep -rn "^from\|^import" src/tcspc_lifetime/core
@@ -446,17 +487,17 @@ grep -rn "matplotlib" src/
 ## 14. Checklist
 
 - [ ] Installed in a fresh environment without errors (section 1)
-- [ ] `pytest`: 47 passed, 2 deselected (section 2)
+- [ ] `pytest`: 54 passed, 2 deselected (section 2)
 - [ ] `pytest -m slow -s`: 2 passed, with coverage and recovery as in section 2
 - [ ] Reference numbers reproduced (section 3)
 - [ ] Fit, IRF and residuals look as described (section 4)
 - [ ] Likelihood derivatives about zero; Fisher / profile about 1 (section 5)
-- [ ] Bad input refused; the result serialises to JSON (section 6)
+- [ ] Bad input refused; the result serialises to JSON; the full-period IRF matches the compact one (section 6)
 - [ ] A decay of your own analysed in per-decay mode (section 7)
 - [ ] Calibration excludes `cal_04` and stays blind (section 8)
 - [ ] Sample fit within about one total error of the truth (section 9)
 - [ ] All six break-it experiments behave as described (section 10)
-- [ ] Notebook runs; figures as described (section 11)
+- [ ] Notebook runs; Part I figures and Part II checks as described (section 11)
 - [ ] Validation numbers reviewed (section 12)
 - [ ] Code read; both layering checks pass (section 13)
 

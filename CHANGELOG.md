@@ -6,6 +6,18 @@
   has a Part II that analyses them; its saved outputs are regenerated (Part I's were from
   0.3.1 with `fit_end_ns=24.9`). New regression test `tests/test_measured_dyes.py`: the second
   ATTO655 series refits to within 1 % of the calibration's lifetime. No library change.
+- Housekeeping before sharing: optional extra `examples` (matplotlib, Jupyter) for the
+  walkthrough; CI also on Python 3.13; `.gitignore` covers editor and OS files;
+  `reference/analyse_ch1.py` reads the reference decay from `tests/data/` instead of a
+  fixed path; the measured data's acquisition details are filled in.
+- The specification is renamed from LibraryMasterPrompt to "tcspc_lifetime specification",
+  in its Claude Doc, its export (`docs/SPECIFICATION.md`, was `docs/LibraryMasterPrompt.md`),
+  the verification guide's references to it and the code's docstrings ("specification,
+  section N" instead of "prompt, section N").
+- `docs/VERIFICATION.md` brought to version 0.4.0, every expected output rerun: install from
+  the repository with the `examples` extra, 54 fast tests, the new test file, a check of
+  `irf_full_period`, the JSON size, and Part II of the notebook. No expected number changed
+  except the JSON size (about 26,000 characters) and the notebook's drift (+0.392 bins).
 
 ## 0.4.0
 - The IRF on the full histogram, `irf_full_period`: the unit-area IRF at its absolute

@@ -29,9 +29,9 @@ Files are unchanged exports of the acquisition software, regrouped into folders 
 All files: 250 bins of 100 ps (25 ns window), two columns (time in ns, counts), `#` header line.
 No ground truth; what the library finds is in the walkthrough, Part II.
 
-Acquisition details (to be filled in):
+Acquisition details:
 
-- Instrument and detector: Abberior Stedycon Ch1
+- Instrument and detector: Abberior Stedycon Ch1 and TimeTagger ultra
 - Excitation (wavelength, repetition rate): 640nm 10uW
 - Emission filter: 650-700nm
 - Solvent, concentration, temperature: mqH2O, 21C

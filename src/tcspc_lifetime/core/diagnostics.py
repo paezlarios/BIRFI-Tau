@@ -62,7 +62,7 @@ def repetition_shape_test(counts, other_counts):
             others in one fixed proportion, with binomial noise. Pearson's χ² of that
             hypothesis has (bins - 1) degrees of freedom. No IRF and no lifetime are needed,
             so the test stays blind and also catches an intruder that is not
-            monoexponential (prompt, section 4). Pearson's χ² is used rather than the
+            monoexponential (specification, section 4). Pearson's χ² is used rather than the
             binomial deviance because it stays calibrated in bins with few counts: on clean
             simulated sets at 2,000 counts peak the deviance flagged 1.27 % of repetitions
             at p < 1e-3 and Pearson 0.05 % (0.1 % expected), with the same power.

@@ -46,7 +46,7 @@ def whittaker_smooth(y, lam):
     Why:    the deconvolution and the derivative both amplify high-frequency noise; this
             removes it first. Setting the gradient to zero gives (I + λ D2ᵀD2) z = y, which
             the whittaker-eilers package solves exactly (sparse LDLᵀ). λ is always chosen
-            here; the package's smooth_optimal is never used (prompt, section 9).
+            here; the package's smooth_optimal is never used (specification, section 9).
     Input:  y   - data to smooth (counts above background)
             lam - λ (bins^4); λ = 0 returns y unchanged (the package needs λ > 0)
     Output: smoothed copy of y

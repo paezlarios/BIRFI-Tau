@@ -1,5 +1,5 @@
 """
-Validation of the two proposed calibration methods (prompt, sections 4 and 10), on simulated
+Validation of the two proposed calibration methods (specification, sections 4 and 10), on simulated
 experiments with a known IRF and known lifetimes. One realisation = 5 calibration repetitions
 (τ = 1.87 ns, 1e4 counts peak, background 5) + 4 two-component samples (0.8/3.2 ns, 60:40,
 2e4 peak, background 8). Methods for the calibration IRF:

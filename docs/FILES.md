@@ -11,7 +11,8 @@ docstring states why it exists, its inputs with units, its output and where it i
 | `README.md` | what the library does, its status, how to install, test and use it, the repository layout |
 | `CHANGELOG.md` | what changed in each version |
 | `pyproject.toml` | package definition: name, version, dependencies, test settings |
-| `.gitignore` | files Git leaves out (caches, environments, build output) |
+| `.gitignore` | files Git leaves out (caches, environments, build output, editor and OS files, the walkthrough's `calibration.json`) |
+| `.gitattributes` | normalises line endings of text files |
 | `.github/workflows/tests.yml` | runs the fast tests on every push, on Linux and Windows |
 
 ## The library: `src/tcspc_lifetime/`
@@ -90,5 +91,5 @@ The BIRFI work the library was built from; `reference/README.md` explains each f
 | --- | --- |
 | `README.md` | index of the documentation |
 | `FILES.md` | this guide |
-| `LibraryMasterPrompt.md` | the specification (exported from Claude Docs) |
+| `SPECIFICATION.md` | the specification (exported from Claude Docs) |
 | `VERIFICATION.md` | how to test and review a version (exported from Claude Docs) |

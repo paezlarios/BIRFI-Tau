@@ -1,7 +1,7 @@
 """
 Calibration: the IRF from N repetitions of a monoexponential calibration dye.
 
-Role in the pipeline: the first stage of calibration mode (prompt, section 4).
+Role in the pipeline: the first stage of calibration mode (specification, section 4).
     1. Check that all repetitions have the same binning (settings_mismatch).
     2. Check that every repetition is the same sample: a model-free shape test of each
        repetition against the sum of the others; the worst failing one is excluded and the

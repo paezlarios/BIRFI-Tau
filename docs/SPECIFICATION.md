@@ -1,4 +1,4 @@
-# LibraryMasterPrompt
+# tcspc\_lifetime specification
 
 Oct 2, 2026 · @F
 

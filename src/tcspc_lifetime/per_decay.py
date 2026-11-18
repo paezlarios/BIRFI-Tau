@@ -2,7 +2,7 @@
 Per-decay mode: the IRF is extracted blindly from the decay being fitted (λ-m approach).
 
 Role in the pipeline: for experiments without a calibration. Also the reference pipeline
-whose numbers the library must reproduce (prompt, section 8).
+whose numbers the library must reproduce (specification, section 8).
 Steps: background and window -> rise time -> starting cut -> λ-m scan (smooth, cut,
 deconvolve, normalise, fit) -> best pair -> errors and diagnostics.
 Depends on: core, config, results.

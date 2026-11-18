@@ -10,7 +10,9 @@ from birfi import birfi, estimate_background, reconvolution_fit
 plt.rcParams.update({"figure.dpi": 130, "font.size": 8,
                      "axes.grid": True, "grid.alpha": 0.25})
 
-CSV = "/mnt/user-data/uploads/LifeTimeHistogramCh1.csv"
+from pathlib import Path
+
+CSV = Path(__file__).resolve().parents[1] / "tests" / "data" / "LifeTimeHistogramCh1.csv"
 T_START = 1.0          # crop: start just before the rise, keeps the IRF compact
 
 

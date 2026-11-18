@@ -3,7 +3,7 @@
 Fluorescence lifetimes from TCSPC decays, with the instrument response function (IRF)
 extracted blindly from a monoexponential decay (BIRFI, Gómez-Sánchez *et al.*, Biophys. Rep.
 4, 100155, 2024) and the λ–m approach. Built to be called by a GUI for batch processing.
-The full specification is the LibraryMasterPrompt (`docs/LibraryMasterPrompt.md`).
+The full specification is `docs/SPECIFICATION.md`.
 
 ## Status: version 0.4.0 — build steps 1–3
 
@@ -19,7 +19,10 @@ The full specification is the LibraryMasterPrompt (`docs/LibraryMasterPrompt.md`
 
 ## Install and test
 
-    pip install -e ".[test]"
+Python 3.9 or later (tested on 3.10–3.13). From a clone of this repository:
+
+    pip install -e ".[test]"            # the library and pytest
+    pip install -e ".[test,examples]"   # also matplotlib and Jupyter, for the walkthrough
     pytest              # fast tests (under a minute)
     pytest -m slow -s   # error-bar coverage and 20-decay recovery (about 10 minutes)
 
@@ -47,7 +50,7 @@ All times are in ns; every result field name carries its unit.
 | `tests/` | fast tests; `pytest -m slow` adds the long simulations |
 | `examples/` | the walkthrough notebook, its simulated data and measured dye data |
 | `validation/` | the simulation study behind the calibration methods |
-| `docs/` | the specification (LibraryMasterPrompt), the verification guide, and `FILES.md`, a guide to every file |
+| `docs/` | the specification (`SPECIFICATION.md`), the verification guide, and `FILES.md`, a guide to every file |
 | `reference/` | the BIRFI work the library was built from; source of the regression numbers |
 
 Changes are listed in `CHANGELOG.md`. Each released version is tagged (`v0.3.1`, ...);
