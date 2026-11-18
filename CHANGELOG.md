@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.1
 - Measured test data in `examples/data/measured/`: ATTO655 (calibration, 6 repetitions, and
   an independent series), Alexa Fluor 647–phalloidin and Abberior STAR RED. The walkthrough
   has a Part II that analyses them; its saved outputs are regenerated (Part I's were from
@@ -14,8 +14,8 @@
   in its Claude Doc, its export (`docs/SPECIFICATION.md`, was `docs/LibraryMasterPrompt.md`),
   the verification guide's references to it and the code's docstrings ("specification,
   section N" instead of "prompt, section N").
-- `docs/VERIFICATION.md` brought to version 0.4.0, every expected output rerun: install from
-  the repository with the `examples` extra, 54 fast tests, the new test file, a check of
+- `docs/VERIFICATION.md` brought to version 0.4.1, every expected output rerun: install from
+  the `v0.4.1` tag with the `examples` extra, 54 fast tests, the new test file, a check of
   `irf_full_period`, the JSON size, and Part II of the notebook. No expected number changed
   except the JSON size (about 26,000 characters) and the notebook's drift (+0.392 bins).
 

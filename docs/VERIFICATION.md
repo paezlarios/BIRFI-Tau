@@ -1,10 +1,10 @@
-# Verifying tcspc\_lifetime — version 0.4.0
+# Verifying tcspc\_lifetime — version 0.4.1
 
 Nov 18, 2026 · @F
 
-This guide lets you check version 0.4.0 of `tcspc_lifetime` on your own computer: that it installs, passes its tests, reproduces the reference-decay numbers digit for digit, calibrates and fits correctly, refuses what it should refuse, and behaves sensibly on your data. Sections 1–7 check the per-decay mode (build step 1). Sections 8–12 check calibration mode, the sample fits and their three errors, the notebook on simulated and measured data, and the validation study (build steps 2–3). You need Python 3.9 or newer and a copy of the repository. Allow about an hour, plus 10 minutes for the slow tests, which can run in the background.
+This guide lets you check version 0.4.1 of `tcspc_lifetime` on your own computer: that it installs, passes its tests, reproduces the reference-decay numbers digit for digit, calibrates and fits correctly, refuses what it should refuse, and behaves sensibly on your data. Sections 1–7 check the per-decay mode (build step 1). Sections 8–12 check calibration mode, the sample fits and their three errors, the notebook on simulated and measured data, and the validation study (build steps 2–3). You need Python 3.9 or newer and a copy of the repository. Allow about an hour, plus 10 minutes for the slow tests, which can run in the background.
 
-Every expected output below was reproduced with version 0.4.0 (Python 3.13, NumPy 2.5, SciPy 1.18). Version 0.4.0 changes no fitted number. What is new since 0.3.1 is the IRF on the full histogram, `irf_full_period` (checked in section 6), and measured dye data in the notebook (section 11).
+Every expected output below was reproduced with version 0.4.1 (Python 3.13, NumPy 2.5, SciPy 1.18). No fitted number has changed since 0.3.1. What is new is the IRF on the full histogram, `irf_full_period` (version 0.4.0, checked in section 6), and measured dye data in the notebook (version 0.4.1, section 11).
 
 ## 1. Install
 
@@ -14,7 +14,7 @@ Clone the repository, or download it from GitHub as a zip and unzip it:
 git clone https://github.com/paezlarios/BIRFI-Tau.git
 ```
 
-Use the main branch: the measured dye data that section 11 uses were added after the `v0.4.0` tag. Open a terminal in the `BIRFI-Tau` folder, the one containing `pyproject.toml`. Create and activate a fresh environment, so nothing else on your computer interferes:
+To check exactly the version this guide describes, run `git checkout v0.4.1` in the cloned folder, or download the zip of the `v0.4.1` tag from GitHub. Open a terminal in the `BIRFI-Tau` folder, the one containing `pyproject.toml`. Create and activate a fresh environment, so nothing else on your computer interferes:
 
 ```bash
 python -m venv .venv
@@ -47,7 +47,7 @@ pip install -e ".[test,examples]"
 
 The `-e` makes the install editable: the code you read in `src/` is exactly the code that runs.
 
-**Expected:** pip finishes without errors, and `pip list` shows `tcspc_lifetime 0.4.0`, NumPy, SciPy, matplotlib and `whittaker-eilers 0.2.0`.
+**Expected:** pip finishes without errors, and `pip list` shows `tcspc_lifetime 0.4.1`, NumPy, SciPy, matplotlib and `whittaker-eilers 0.2.0`.
 
 ## 2. Run the automated tests
 
